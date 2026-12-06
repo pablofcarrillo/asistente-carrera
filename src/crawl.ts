@@ -41,6 +41,8 @@ async function main() {
 
       const listed = await scraper.list(c);
       const fresh = await onlyNew(c, listed);
+      // Primera lectura de una empresa: todo es "nuevo"; no avisamos al momento, va al resumen
+      const firstRun = !c.last_ok_at;
 
       for (const raw of fresh) {
         if (!raw.description && scraper.detail) {
@@ -85,7 +87,7 @@ async function main() {
           await db().from('questions').insert({ offer_id: inserted.id, question: s.question });
         }
 
-        if (s.score >= alertAt && !paused) {
+        if (s.score >= alertAt && !paused && !firstRun) {
           const card = offerCard({
             id: inserted.id,
             title: raw.title,

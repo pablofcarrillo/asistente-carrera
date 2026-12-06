@@ -18,6 +18,9 @@ const JUNIOR = [
 const CLEARLY_OUT = [
   'senior', 'lead ', 'jefe de', 'head of', 'director', 'manager', 'principal', 'responsable de',
   'comercial', 'sales', 'administrativ', 'contable', 'recursos humanos', 'abogad', 'legal counsel',
+  'operario', 'operator', 'tornero', 'fresador', 'soldad', 'welder', 'delineante', 'buyer', 'comprador',
+  'compras', 'procurement', 'recepcionista', 'limpieza', 'conductor', 'carretiller', 'mozo', 'almacén',
+  'warehouse', 'mecánico', 'mantenimiento de edificios', 'tubería', 'piping', 'bim', 'revit',
 ];
 
 // Las palabras cortas ("rf", "emc", "ads") se buscan como palabra entera,
