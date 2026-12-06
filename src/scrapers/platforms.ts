@@ -133,8 +133,17 @@ export const successfactors: Scraper = {
     const urls: string[] = [].concat(c.platform_config.rss ?? []);
     if (!urls.length) throw new Error('SuccessFactors sin "rss" en platform_config');
     const seen = new Map<string, RawOffer>();
+    let failures = 0;
     for (const url of urls) {
-      const doc = xml.parse(await getText(url));
+      let doc: any;
+      try {
+        doc = xml.parse(await getText(url));
+      } catch (e) {
+        // Un fallo puntual en una de las búsquedas no tumba las demás
+        failures++;
+        if (failures === urls.length) throw e;
+        continue;
+      }
       for (const it of asArray<any>(doc?.rss?.channel?.item)) {
         const rawTitle = decode(it.title ?? '') as string;
         const id = String(decode(it.guid?.['#text'] ?? it.guid ?? it.link));
