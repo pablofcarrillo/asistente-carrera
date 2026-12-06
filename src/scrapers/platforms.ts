@@ -131,8 +131,9 @@ export const successfactors: Scraper = {
     const doc = xml.parse(await getText(url));
     return asArray<any>(doc?.rss?.channel?.item).map((it) => ({
       external_id: String(it.guid?.['#text'] ?? it.guid ?? it.link),
-      title: String(it.title ?? '').replace(/\s*\(.*?\)\s*$/, ''),
-      location: null,
+      // El título suele venir como "Puesto (Ciudad, ES, 28000)": separamos la ubicación
+      title: String(it.title ?? '').replace(/\s*\(([^()]*)\)\s*$/, '').trim(),
+      location: (String(it.title ?? '').match(/\(([^()]*)\)\s*$/) ?? [])[1] ?? null,
       url: it.link,
       description: htmlToText(it.description),
       published_at: it.pubDate ? new Date(it.pubDate).toISOString() : null,
@@ -208,7 +209,54 @@ export function hashText(t: string): string {
   return createHash('sha256').update(t).digest('hex');
 }
 
+// --- Eightfold (p. ej. Ericsson) ------------------------------------------------
+// platform_config: { "host": "jobs.ericsson.com", "domain": "ericsson.com", "location": "Madrid" }
+export const eightfold: Scraper = {
+  async list(c) {
+    const { host, domain, location } = c.platform_config;
+    const out: RawOffer[] = [];
+    for (let start = 0; start < 200; start += 50) {
+      const q = new URLSearchParams({ domain, start: String(start), num: '50', location: location ?? '' });
+      const data: any = await getJson(`https://${host}/api/apply/v2/jobs?${q}`);
+      const pos: any[] = data.positions ?? [];
+      for (const p of pos) {
+        out.push({
+          external_id: String(p.id),
+          title: p.name,
+          location: p.location ?? (p.locations ?? []).join('; '),
+          url: p.canonicalPositionUrl ?? `https://${host}/careers/job/${p.id}`,
+          description: htmlToText(p.job_description) ?? null,
+        });
+      }
+      if (pos.length < 50) break;
+    }
+    return out;
+  },
+};
+
+// --- Oracle Recruiting Cloud (p. ej. Nokia) ----------------------------------------
+// platform_config: { "host": "jobs.nokia.com", "site": "CX_1", "keyword": "Spain" }
+export const oracle: Scraper = {
+  async list(c) {
+    const { host, site, keyword } = c.platform_config;
+    const finder = `findReqs;siteNumber=${site},limit=100,keyword="${keyword ?? ''}",sortBy=POSTING_DATES_DESC`;
+    const url = `https://${host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=${encodeURIComponent(finder)}`;
+    const data: any = await getJson(url);
+    const reqs: any[] = data.items?.[0]?.requisitionList ?? [];
+    return reqs.map((r) => ({
+      external_id: String(r.Id),
+      title: r.Title,
+      location: r.PrimaryLocation ?? null,
+      url: `https://${host}/en/sites/${site}/job/${r.Id}`,
+      description: r.ShortDescriptionStr ?? null,
+      published_at: r.PostedDate ?? null,
+    }));
+  },
+};
+
 export const SCRAPERS: Record<string, Scraper> = {
+  eightfold,
+  oracle,
   workday,
   greenhouse,
   lever,
