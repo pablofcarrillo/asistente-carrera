@@ -331,7 +331,7 @@ async function chat(text: string) {
 
   let reply = '';
   for (let turn = 0; turn < 5; turn++) {
-    const res = await ai().messages.create({ model: MODEL_FAST(), max_tokens: 1200, system, tools: TOOLS, messages });
+    const res = await ai().messages.create({ model: MODEL_FAST(), max_tokens: 3000, system, tools: TOOLS, messages });
     const toolUses = res.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use');
     reply = res.content
       .filter((b): b is Anthropic.TextBlock => b.type === 'text')

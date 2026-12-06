@@ -118,6 +118,38 @@ async function main() {
     }
   }
 
+  // Ofertas que pasaron la criba pero se quedaron sin nota (por un fallo de la IA,
+  // o porque llegaron por LinkedIn y la llamada se cortó): se puntúan ahora.
+  const { data: pending } = await db()
+    .from('offers')
+    .select('id, title, location, url, description, companies(name)')
+    .eq('prefilter_pass', true)
+    .is('score', null)
+    .eq('decision', 'pendiente')
+    .order('first_seen_at', { ascending: false })
+    .limit(Math.max(0, MAX_SCORED_PER_RUN - scoredThisRun));
+  for (const o of (pending ?? []) as any[]) {
+    try {
+      const s = await scoreOffer(profile, {
+        company: o.companies?.name ?? '',
+        title: o.title,
+        location: o.location,
+        description: o.description,
+        url: o.url,
+      });
+      scoredThisRun++;
+      await db().from('offers').update({ score: s.score, score_reason: s.reason, kind: s.kind }).eq('id', o.id);
+      if (s.question) await db().from('questions').insert({ offer_id: o.id, question: s.question });
+      if (s.score >= alertAt && !paused) {
+        const card = offerCard({ id: o.id, title: o.title, company: o.companies?.name ?? '', location: o.location, url: o.url, score: s.score, score_reason: s.reason, kind: s.kind });
+        await send(`Oferta que encaja mucho\n\n${card.text}`, card.buttons);
+        await db().from('offers').update({ notified_at: new Date().toISOString() }).eq('id', o.id);
+      }
+    } catch (e: any) {
+      console.error(`[re-puntuar ${o.title}]`, e?.message ?? e);
+    }
+  }
+
   console.log(summary.join('\n'));
   console.log(`Puntuadas con IA en esta pasada: ${scoredThisRun}`);
 }

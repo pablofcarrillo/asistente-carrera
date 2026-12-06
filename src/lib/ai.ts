@@ -71,15 +71,26 @@ export async function scoreOffer(
     (offer.description ?? '(sin descripción, puntúa solo por el título)').slice(0, 12000),
   ].join('\n');
 
-  const msg = await ai().messages.create({
-    model: MODEL_FAST(),
-    max_tokens: 400,
-    system: profileSystem(profile, SCORE_INSTRUCTIONS),
-    messages: [{ role: 'user', content: body }],
-  });
-  const s = parseJson<Score>(textOf(msg));
-  s.score = Math.max(0, Math.min(100, Math.round(Number(s.score) || 0)));
-  return s;
+  // El modelo puede gastar parte del presupuesto razonando antes de responder:
+  // damos margen de sobra y, si aun así la respuesta llega cortada, reintentamos con más.
+  let lastRaw = '';
+  for (const maxTokens of [1500, 4000]) {
+    const msg = await ai().messages.create({
+      model: MODEL_FAST(),
+      max_tokens: maxTokens,
+      system: profileSystem(profile, SCORE_INSTRUCTIONS),
+      messages: [{ role: 'user', content: body }],
+    });
+    lastRaw = textOf(msg);
+    try {
+      const s = parseJson<Score>(lastRaw);
+      s.score = Math.max(0, Math.min(100, Math.round(Number(s.score) || 0)));
+      return s;
+    } catch {
+      // respuesta vacía o cortada: siguiente intento con más margen
+    }
+  }
+  throw new Error(`La IA no devolvió JSON válido: ${lastRaw.slice(0, 200)}`);
 }
 
 // --- 2. Aprender: reescribir el perfil con tus opiniones -----------------------
@@ -87,7 +98,7 @@ export async function scoreOffer(
 export async function updateProfile(profile: string, feedback: string[]): Promise<string> {
   const msg = await ai().messages.create({
     model: MODEL_SMART(),
-    max_tokens: 3000,
+    max_tokens: 6000,
     system:
       'Mantienes el documento de perfil de búsqueda de empleo de un candidato. ' +
       'Recibes el perfil actual y opiniones nuevas suyas sobre ofertas. ' +
@@ -128,7 +139,7 @@ export async function draftLetter(params: {
 
   const msg = await ai().messages.create({
     model: MODEL_SMART(),
-    max_tokens: 1500,
+    max_tokens: 3000,
     system: profileSystem(
       params.profile,
       'Redactas cartas de presentación para un estudiante de máster de telecomunicación que busca prácticas en RF. ' +
@@ -158,7 +169,7 @@ export async function draftLetter(params: {
 export async function explainOffer(profile: string, company: string, title: string, description: string | null) {
   const msg = await ai().messages.create({
     model: MODEL_FAST(),
-    max_tokens: 500,
+    max_tokens: 1500,
     system: profileSystem(
       profile,
       'Explica en 3 a 5 viñetas cortas, en español, qué encaja y qué no de esta oferta con el perfil del candidato. ' +
@@ -174,7 +185,7 @@ export async function explainOffer(profile: string, company: string, title: stri
 export async function summarizePageChange(company: string, oldText: string, newText: string) {
   const msg = await ai().messages.create({
     model: MODEL_FAST(),
-    max_tokens: 400,
+    max_tokens: 1500,
     system:
       'Comparas dos versiones del texto de la página de empleo de un organismo. ' +
       'Di en 1 a 3 frases, en español, si ha aparecido alguna vacante o convocatoria nueva y cuál. ' +
