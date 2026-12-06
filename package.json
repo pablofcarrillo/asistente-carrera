@@ -1,0 +1,31 @@
+{
+  "name": "asistente-carrera",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Asistente personal de búsqueda de prácticas en RF: rastrea webs de empleo, puntúa con IA y habla contigo por Telegram.",
+  "scripts": {
+    "crawl": "tsx src/crawl.ts",
+    "crawl:one": "tsx src/crawl.ts --company",
+    "digest": "tsx src/tools/run-digest.ts",
+    "seed": "tsx src/tools/seed.ts",
+    "set-webhook": "tsx src/tools/set-webhook.ts",
+    "test-scraper": "tsx src/tools/test-scraper.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "cheerio": "^1.0.0",
+    "fast-xml-parser": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vercel/node": "^5.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

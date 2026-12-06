@@ -1,0 +1,33 @@
+# Rastreo de webs de empleo cada hora, de 7:00 a 23:00 (hora de Madrid en invierno = UTC+1).
+# Las claves van en: GitHub > Settings > Secrets and variables > Actions.
+name: Rastreo de ofertas
+
+on:
+  schedule:
+    - cron: '0 6-22 * * *'
+  workflow_dispatch: {}   # botón "Run workflow" para lanzarlo a mano
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run crawl
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MODEL_FAST: claude-haiku-5-5
+          MODEL_SMART: claude-sonnet-5-5

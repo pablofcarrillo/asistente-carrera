@@ -1,0 +1,219 @@
+// Conectores por plataforma de empleo. Uno por plataforma, no uno por empresa:
+// cada empresa solo indica su plataforma y sus datos en platform_config.
+import * as cheerio from 'cheerio';
+import { XMLParser } from 'fast-xml-parser';
+import { createHash } from 'node:crypto';
+import type { Company } from '../lib/db.js';
+import { Scraper, RawOffer, getJson, getText, htmlToText, UA } from './types.js';
+
+const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
+const asArray = <T>(x: T | T[] | undefined | null): T[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
+
+// --- Workday --------------------------------------------------------------
+// platform_config: { "host": "indra.wd3.myworkdayjobs.com", "tenant": "indra", "site": "Careers" }
+// (se sacan de la URL pública: https://<host>/<site>)
+export const workday: Scraper = {
+  async list(c) {
+    const { host, tenant, site } = c.platform_config;
+    const base = `https://${host}/wday/cxs/${tenant}/${site}`;
+    const out: RawOffer[] = [];
+    for (let offset = 0; offset < 200; offset += 20) {
+      const res = await fetch(`${base}/jobs`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json', 'user-agent': UA },
+        body: JSON.stringify({ appliedFacets: {}, limit: 20, offset, searchText: c.platform_config.searchText ?? '' }),
+        signal: AbortSignal.timeout(25_000),
+      });
+      if (!res.ok) throw new Error(`Workday HTTP ${res.status}`);
+      const data: any = await res.json();
+      const posts: any[] = data.jobPostings ?? [];
+      for (const p of posts) {
+        out.push({
+          external_id: p.externalPath,
+          title: p.title,
+          location: p.locationsText ?? null,
+          url: `https://${host}/${site}${p.externalPath}`,
+          published_at: null,
+        });
+      }
+      if (posts.length < 20) break;
+    }
+    return out;
+  },
+  async detail(c, o) {
+    const { host, tenant, site } = c.platform_config;
+    const data: any = await getJson(`https://${host}/wday/cxs/${tenant}/${site}${o.external_id}`);
+    return htmlToText(data?.jobPostingInfo?.jobDescription);
+  },
+};
+
+// --- Greenhouse ------------------------------------------------------------
+// platform_config: { "board": "nombreempresa" }
+export const greenhouse: Scraper = {
+  async list(c) {
+    const data: any = await getJson(
+      `https://boards-api.greenhouse.io/v1/boards/${c.platform_config.board}/jobs?content=true`,
+    );
+    return (data.jobs ?? []).map((j: any) => ({
+      external_id: String(j.id),
+      title: j.title,
+      location: j.location?.name ?? null,
+      url: j.absolute_url,
+      description: htmlToText(cheerio.load(j.content ?? '').text()),
+      published_at: j.updated_at ?? null,
+    }));
+  },
+};
+
+// --- Lever -------------------------------------------------------------------
+// platform_config: { "company": "nombreempresa" }  (usa "eu": true si es api.eu.lever.co)
+export const lever: Scraper = {
+  async list(c) {
+    const host = c.platform_config.eu ? 'api.eu.lever.co' : 'api.lever.co';
+    const data: any[] = await getJson(`https://${host}/v0/postings/${c.platform_config.company}?mode=json`);
+    return data.map((j) => ({
+      external_id: j.id,
+      title: j.text,
+      location: j.categories?.location ?? null,
+      url: j.hostedUrl,
+      description: j.descriptionPlain ?? htmlToText(j.description),
+      published_at: j.createdAt ? new Date(j.createdAt).toISOString() : null,
+    }));
+  },
+};
+
+// --- Personio (feed XML público) ---------------------------------------------
+// platform_config: { "subdomain": "nombreempresa" }  -> https://nombreempresa.jobs.personio.de/xml
+export const personio: Scraper = {
+  async list(c) {
+    const sub = c.platform_config.subdomain;
+    const doc = xml.parse(await getText(`https://${sub}.jobs.personio.de/xml?language=es`));
+    return asArray<any>(doc?.['workzag-jobs']?.position).map((p) => ({
+      external_id: String(p.id),
+      title: p.name,
+      location: p.office ?? null,
+      url: `https://${sub}.jobs.personio.de/job/${p.id}`,
+      description: htmlToText(
+        asArray<any>(p.jobDescriptions?.jobDescription)
+          .map((d) => `${d.name ?? ''}\n${d.value ?? ''}`)
+          .join('\n'),
+      ),
+      published_at: p.createdAt ?? null,
+    }));
+  },
+};
+
+// --- Teamtailor (RSS público) --------------------------------------------------
+// platform_config: { "url": "https://empresa.teamtailor.com" }  (o su dominio propio)
+export const teamtailor: Scraper = {
+  async list(c) {
+    const base = (c.platform_config.url ?? c.careers_url ?? '').replace(/\/$/, '');
+    const doc = xml.parse(await getText(`${base}/jobs.rss`));
+    return asArray<any>(doc?.rss?.channel?.item).map((it) => ({
+      external_id: String(it.guid?.['#text'] ?? it.guid ?? it.link),
+      title: it.title,
+      location: it['tt:location'] ?? it.location ?? null,
+      url: it.link,
+      description: htmlToText(it.description),
+      published_at: it.pubDate ? new Date(it.pubDate).toISOString() : null,
+    }));
+  },
+};
+
+// --- SuccessFactors (portal de empleo de SAP) ----------------------------------
+// Muchos portales SuccessFactors publican un feed RSS en /services/rss/job/?locale=es_ES
+// platform_config: { "rss": "https://careers.empresa.com/services/rss/job/?locale=es_ES&keywords=" }
+// Si no hay feed, usar platform "html" con selectores.
+export const successfactors: Scraper = {
+  async list(c) {
+    const url = c.platform_config.rss;
+    if (!url) throw new Error('SuccessFactors sin "rss" en platform_config');
+    const doc = xml.parse(await getText(url));
+    return asArray<any>(doc?.rss?.channel?.item).map((it) => ({
+      external_id: String(it.guid?.['#text'] ?? it.guid ?? it.link),
+      title: String(it.title ?? '').replace(/\s*\(.*?\)\s*$/, ''),
+      location: null,
+      url: it.link,
+      description: htmlToText(it.description),
+      published_at: it.pubDate ? new Date(it.pubDate).toISOString() : null,
+    }));
+  },
+};
+
+// --- HTML genérico ---------------------------------------------------------
+// Para webs propias sin plataforma conocida.
+// platform_config: {
+//   "url": "https://empresa.com/empleo",          (por defecto, careers_url)
+//   "item": "a.job-link",                         selector de cada oferta (enlace)
+//   "title": ".title",                            opcional, dentro del item
+//   "location": ".location",                      opcional
+//   "linkPattern": "/empleo/"                     opcional: si no hay "item", enlaces cuya URL contenga esto
+// }
+export const html: Scraper = {
+  async list(c) {
+    const cfg = c.platform_config;
+    const url = cfg.url ?? c.careers_url;
+    if (!url) throw new Error('Sin URL de empleo');
+    const $ = cheerio.load(await getText(url));
+    const out: RawOffer[] = [];
+    const seen = new Set<string>();
+
+    const push = (href: string | undefined, title: string, location?: string | null) => {
+      if (!href || !title) return;
+      const abs = new URL(href, url).toString();
+      if (seen.has(abs)) return;
+      seen.add(abs);
+      out.push({ external_id: abs, title: title.replace(/\s+/g, ' ').trim(), url: abs, location: location ?? null });
+    };
+
+    if (cfg.item) {
+      $(cfg.item).each((_, el) => {
+        const node = $(el);
+        const a = node.is('a') ? node : node.find('a').first();
+        const title = cfg.title ? node.find(cfg.title).first().text() : a.text() || node.text();
+        const loc = cfg.location ? node.find(cfg.location).first().text() : null;
+        push(a.attr('href'), title, loc);
+      });
+    } else if (cfg.linkPattern) {
+      $('a[href]').each((_, el) => {
+        const a = $(el);
+        if ((a.attr('href') ?? '').includes(cfg.linkPattern)) push(a.attr('href'), a.text());
+      });
+    } else {
+      throw new Error('HTML sin "item" ni "linkPattern" en platform_config');
+    }
+    return out.filter((o) => o.title.length > 3);
+  },
+  async detail(_c, o) {
+    if (!o.url) return null;
+    const $ = cheerio.load(await getText(o.url));
+    $('script,style,nav,header,footer').remove();
+    const main = $('main').text() || $('article').text() || $('body').text();
+    return htmlToText(main)?.slice(0, 15000) ?? null;
+  },
+};
+
+// --- Vigilancia de página ---------------------------------------------------
+// Para organismos (CNI, INTA...) cuya página "Trabaja con nosotros" no es una lista
+// estructurada: se guarda el texto y se avisa cuando cambia de forma relevante.
+// platform_config: { "url": "...", "selector": "main" }
+export function pageText(htmlStr: string, selector?: string): string {
+  const $ = cheerio.load(htmlStr);
+  $('script,style,nav,header,footer,noscript').remove();
+  const txt = (selector ? $(selector).text() : '') || $('main').text() || $('body').text();
+  return txt.replace(/\s+/g, ' ').trim();
+}
+
+export function hashText(t: string): string {
+  return createHash('sha256').update(t).digest('hex');
+}
+
+export const SCRAPERS: Record<string, Scraper> = {
+  workday,
+  greenhouse,
+  lever,
+  personio,
+  teamtailor,
+  successfactors,
+  html,
+};
