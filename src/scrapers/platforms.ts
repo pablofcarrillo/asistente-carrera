@@ -6,7 +6,11 @@ import { createHash } from 'node:crypto';
 import type { Company } from '../lib/db.js';
 import { Scraper, RawOffer, getJson, getText, htmlToText, UA } from './types.js';
 
-const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
+const xml = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', processEntities: false });
+const decode = (v: any) =>
+  v == null ? v : String(v)
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&');
 const asArray = <T>(x: T | T[] | undefined | null): T[] => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
 // --- Workday --------------------------------------------------------------
@@ -111,10 +115,10 @@ export const teamtailor: Scraper = {
     const doc = xml.parse(await getText(`${base}/jobs.rss`));
     return asArray<any>(doc?.rss?.channel?.item).map((it) => ({
       external_id: String(it.guid?.['#text'] ?? it.guid ?? it.link),
-      title: it.title,
-      location: it['tt:location'] ?? it.location ?? null,
-      url: it.link,
-      description: htmlToText(it.description),
+      title: decode(it.title),
+      location: decode(it['tt:location'] ?? it.location ?? null),
+      url: decode(it.link),
+      description: htmlToText(decode(it.description)),
       published_at: it.pubDate ? new Date(it.pubDate).toISOString() : null,
     }));
   },
@@ -126,18 +130,27 @@ export const teamtailor: Scraper = {
 // Si no hay feed, usar platform "html" con selectores.
 export const successfactors: Scraper = {
   async list(c) {
-    const url = c.platform_config.rss;
-    if (!url) throw new Error('SuccessFactors sin "rss" en platform_config');
-    const doc = xml.parse(await getText(url));
-    return asArray<any>(doc?.rss?.channel?.item).map((it) => ({
-      external_id: String(it.guid?.['#text'] ?? it.guid ?? it.link),
-      // El título suele venir como "Puesto (Ciudad, ES, 28000)": separamos la ubicación
-      title: String(it.title ?? '').replace(/\s*\(([^()]*)\)\s*$/, '').trim(),
-      location: (String(it.title ?? '').match(/\(([^()]*)\)\s*$/) ?? [])[1] ?? null,
-      url: it.link,
-      description: htmlToText(it.description),
-      published_at: it.pubDate ? new Date(it.pubDate).toISOString() : null,
-    }));
+    const urls: string[] = [].concat(c.platform_config.rss ?? []);
+    if (!urls.length) throw new Error('SuccessFactors sin "rss" en platform_config');
+    const seen = new Map<string, RawOffer>();
+    for (const url of urls) {
+      const doc = xml.parse(await getText(url));
+      for (const it of asArray<any>(doc?.rss?.channel?.item)) {
+        const rawTitle = decode(it.title ?? '') as string;
+        const id = String(decode(it.guid?.['#text'] ?? it.guid ?? it.link));
+        if (seen.has(id)) continue;
+        seen.set(id, {
+          external_id: id,
+          // El título suele venir como "Puesto (Ciudad, ES, 28000)": separamos la ubicación
+          title: rawTitle.replace(/\s*\(([^()]*)\)\s*$/, '').trim(),
+          location: (rawTitle.match(/\(([^()]*)\)\s*$/) ?? [])[1] ?? null,
+          url: decode(it.link),
+          description: htmlToText(decode(it.description)),
+          published_at: it.pubDate ? new Date(it.pubDate).toISOString() : null,
+        });
+      }
+    }
+    return [...seen.values()];
   },
 };
 
@@ -254,7 +267,39 @@ export const oracle: Scraper = {
   },
 };
 
+// --- Phenom (p. ej. careers.thalesgroup.com) ---------------------------------------
+// platform_config: { "host": "careers.thalesgroup.com", "lang": "en_global", "keywords": "Tres Cantos" }
+export const phenom: Scraper = {
+  async list(c) {
+    const { host, lang, keywords, country } = c.platform_config;
+    const res = await fetch(`https://${host}/widgets`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json', 'user-agent': UA },
+      body: JSON.stringify({
+        lang: lang ?? 'en_global', deviceType: 'desktop', country: country ?? 'global', pageName: 'search-results',
+        ddoKey: 'refineSearch', sortBy: 'Most recent', subsearch: '', from: 0, jobs: true, counts: true,
+        all_fields: ['category', 'country', 'city', 'type'], size: 50, clearAll: false, jdsource: 'facets',
+        isSliderEnable: false, pageId: 'page20', siteType: 'external', keywords: keywords ?? '', global: true,
+        selected_fields: {}, locationData: {},
+      }),
+      signal: AbortSignal.timeout(25_000),
+    });
+    if (!res.ok) throw new Error(`Phenom HTTP ${res.status}`);
+    const data: any = await res.json();
+    const jobs: any[] = data?.refineSearch?.data?.jobs ?? [];
+    return jobs.map((j) => ({
+      external_id: String(j.jobId ?? j.reqId),
+      title: j.title,
+      location: j.location ?? [j.city, j.country].filter(Boolean).join(', '),
+      url: `https://${host}/global/en/job/${j.jobId}`,
+      description: j.descriptionTeaser ?? null,
+      published_at: j.postedDate ?? null,
+    }));
+  },
+};
+
 export const SCRAPERS: Record<string, Scraper> = {
+  phenom,
   eightfold,
   oracle,
   workday,

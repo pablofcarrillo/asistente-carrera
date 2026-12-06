@@ -16,5 +16,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx src/tools/discover.ts
+      - run: npx tsx src/tools/discover.ts || true
       - run: npx tsx src/tools/probe.ts

@@ -1,11 +1,1 @@
-[
-  { "name": "Sener (portal)", "urls": ["https://www.engineering-jobs.sener/"] },
-  { "name": "Hispasat (portal)", "urls": ["https://empleo.hispasat.es/"] },
-  { "name": "Aertec (portal)", "urls": ["https://jobs.aertecsolutions.com/"] },
-  { "name": "Cellnex (carreras)", "urls": ["https://www.cellnex.com/es/talento/carreras/"] },
-  { "name": "R&S (portal)", "urls": ["https://www.rohde-schwarz.com/es/carrera/empleos/portal-de-empleos_251573.html"] },
-  { "name": "ENAIRE (empleo)", "urls": ["https://empleo.enaire.es/empleo/"] },
-  { "name": "Telefónica", "urls": ["https://www.telefonica.com/es/personas/talento/", "https://jobs.telefonica.com/"] },
-  { "name": "Elecnor Deimos", "urls": ["https://www.elecnor-deimos.com/", "https://www.deimos-space.com/"] },
-  { "name": "GMV (Cornerstone)", "urls": ["https://gmv.csod.com/ux/ats/careersite/4/home?c=gmv&lang=es-ES"] }
-]
+[]

@@ -1,38 +1,384 @@
 [
-  { "name": "Airbus Defence and Space", "sector": "Espacio y defensa", "location": "Getafe, Barajas", "size": "grande", "careers_url": "https://ag.wd3.myworkdayjobs.com/Airbus", "platform": "workday", "platform_config": { "host": "ag.wd3.myworkdayjobs.com", "tenant": "ag", "site": "Airbus", "searchText": "Spain" } },
-  { "name": "Airbus Crisa", "sector": "Electrónica espacial", "location": "Tres Cantos", "size": "grande", "careers_url": "https://ag.wd3.myworkdayjobs.com/Airbus", "platform": "none", "notes": "Publica en el portal de Airbus: lo cubre la entrada Airbus Defence and Space" },
-  { "name": "GMV", "sector": "Espacio, defensa, navegación", "location": "Tres Cantos", "size": "grande", "careers_url": "https://gmv.csod.com/ux/ats/careersite/4/home?c=gmv", "platform": "none", "notes": "Portal Cornerstone (gmv.csod.com): conector pendiente; mientras, llega por alertas de LinkedIn" },
-  { "name": "Thales Alenia Space España", "sector": "Cargas útiles y RF espacial", "location": "Tres Cantos", "size": "grande", "careers_url": "https://careers.thalesgroup.com/global/en/search-results?keywords=Tres%20Cantos", "platform": "workday", "platform_config": { "host": "thales.wd3.myworkdayjobs.com", "tenant": "thales", "site": "Careers", "searchText": "Tres Cantos" } },
-  { "name": "Sener Aeroespacial", "sector": "Espacio y defensa", "location": "Tres Cantos", "size": "grande", "careers_url": "https://www.engineering-jobs.sener/", "platform": "page_watch", "platform_config": { "url": "https://www.engineering-jobs.sener/" } },
-  { "name": "Elecnor Deimos", "sector": "Espacio", "location": "Tres Cantos", "size": "grande", "platform": "none", "notes": "El dominio elecnor-deimos.com ya no es de la empresa: buscar su web de empleo actual" },
-  { "name": "Hisdesat", "sector": "Satélites gubernamentales", "location": "Madrid", "size": "mediana", "platform": "none", "notes": "Sin página de empleo propia encontrada: candidatura espontánea" },
-  { "name": "Hispasat", "sector": "Operador de satélites", "location": "Madrid", "size": "grande", "careers_url": "https://empleo.hispasat.es/", "platform": "page_watch", "platform_config": { "url": "https://empleo.hispasat.es/" } },
-  { "name": "Integrasys", "sector": "Monitorización de señales de satélite", "location": "Madrid", "size": "pyme", "platform": "none", "notes": "Web integrasys-space.com sin página de empleo: candidatura espontánea" },
-  { "name": "Iberespacio", "sector": "Control térmico espacial", "location": "Madrid", "size": "pyme", "platform": "none", "notes": "Integrada en Arquimea: sus ofertas salen en careers.arquimea.com" },
-  { "name": "INTA", "sector": "Organismo público aeroespacial", "location": "Torrejón de Ardoz", "size": "organismo", "careers_url": "https://www.inta.es/INTA/es/bolsa-de-empleo/", "platform": "page_watch", "platform_config": { "url": "https://www.inta.es/INTA/es/bolsa-de-empleo/" }, "backup_sources": ["BOE"] },
-  { "name": "ESA, centro ESAC", "sector": "Agencia Espacial Europea", "location": "Villanueva de la Cañada", "size": "organismo", "careers_url": "https://jobs.esa.int/", "platform": "successfactors", "platform_config": { "rss": "https://jobs.esa.int/services/rss/job/?locale=en_GB&keywords=" } },
-  { "name": "Indra", "sector": "Defensa, radar, espacio", "location": "Alcobendas, Torrejón, San Fernando de Henares", "size": "grande", "careers_url": "https://careers.indragroup.com/search/", "platform": "successfactors", "platform_config": { "rss": "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=" } },
-  { "name": "Thales España", "sector": "Defensa y comunicaciones", "location": "Madrid", "size": "grande", "careers_url": "https://careers.thalesgroup.com/global/en/search-results?keywords=Madrid", "platform": "workday", "platform_config": { "host": "thales.wd3.myworkdayjobs.com", "tenant": "thales", "site": "Careers", "searchText": "Madrid" } },
-  { "name": "MBDA España", "sector": "Misiles y defensa", "location": "Madrid", "size": "grande", "platform": "none", "notes": "Su web bloquea el acceso automático: llega por alertas de LinkedIn" },
-  { "name": "Escribano (EM&E)", "sector": "Defensa y optrónica", "location": "Alcalá de Henares", "size": "grande", "platform": "none", "notes": "Su web no responde al acceso automático: llega por alertas de LinkedIn" },
-  { "name": "Tecnobit (Grupo Oesía)", "sector": "Defensa y electrónica", "location": "Madrid", "size": "grande", "platform": "none", "notes": "Su web bloquea el acceso automático: llega por alertas de LinkedIn" },
-  { "name": "Arquimea", "sector": "Tecnología para defensa y espacio", "location": "Madrid", "size": "mediana", "careers_url": "https://careers.arquimea.com/", "platform": "teamtailor", "platform_config": { "url": "https://careers.arquimea.com" } },
-  { "name": "Isdefe", "sector": "Ingeniería pública de defensa", "location": "Madrid", "size": "organismo", "platform": "none", "notes": "Su web bloquea el acceso automático: llega por alertas de LinkedIn" },
-  { "name": "Satlink", "sector": "Comunicaciones por satélite marítimas", "location": "Alcobendas", "size": "mediana", "platform": "none", "notes": "Sin página de empleo propia encontrada" },
-  { "name": "ENAIRE", "sector": "Navegación aérea y radar", "location": "Madrid", "size": "organismo", "careers_url": "https://empleo.enaire.es/empleo/", "platform": "page_watch", "platform_config": { "url": "https://empleo.enaire.es/empleo/" } },
-  { "name": "Ineco", "sector": "Ingeniería de transporte, CNS y radar", "location": "Madrid", "size": "organismo", "careers_url": "https://ineco.epreselec.com/Ofertas/Ofertas.aspx", "platform": "page_watch", "platform_config": { "url": "https://ineco.epreselec.com/Ofertas/Ofertas.aspx" } },
-  { "name": "Aertec Solutions", "sector": "Aeronáutica y sistemas", "location": "Madrid", "size": "mediana", "careers_url": "https://jobs.aertecsolutions.com/", "platform": "page_watch", "platform_config": { "url": "https://jobs.aertecsolutions.com/" } },
-  { "name": "Ericsson", "sector": "Telecomunicaciones y radio", "location": "Madrid", "size": "grande", "careers_url": "https://jobs.ericsson.com/careers?location=Madrid", "platform": "eightfold", "platform_config": { "host": "jobs.ericsson.com", "domain": "ericsson.com", "location": "Madrid" } },
-  { "name": "Nokia", "sector": "Telecomunicaciones y radio", "location": "Madrid", "size": "grande", "careers_url": "https://jobs.nokia.com/en/sites/CX_1", "platform": "oracle", "platform_config": { "host": "jobs.nokia.com", "site": "CX_1", "keyword": "Madrid" } },
-  { "name": "Huawei", "sector": "Telecomunicaciones", "location": "Madrid", "size": "grande", "platform": "none", "notes": "Portal hecho con JavaScript: llega por alertas de LinkedIn" },
-  { "name": "Telefónica", "sector": "Operador", "location": "Madrid", "size": "grande", "platform": "none", "notes": "Página de empleo por localizar" },
-  { "name": "Cellnex", "sector": "Infraestructura de telecomunicaciones", "location": "Madrid", "size": "grande", "careers_url": "https://www.cellnex.com/es/talento/carreras/", "platform": "page_watch", "platform_config": { "url": "https://www.cellnex.com/es/talento/carreras/" } },
-  { "name": "Rohde & Schwarz España", "sector": "Equipos de medida de RF", "location": "Madrid", "size": "grande", "careers_url": "https://www.rohde-schwarz.com/es/carrera/empleos/portal-de-empleos_251573.html", "platform": "page_watch", "platform_config": { "url": "https://www.rohde-schwarz.com/es/carrera/empleos/portal-de-empleos_251573.html" } },
-  { "name": "Capgemini Engineering", "sector": "Ingeniería con proyectos de RF", "location": "Madrid", "size": "grande", "priority": "baja", "platform": "none", "notes": "Prioridad baja: por LinkedIn" },
-  { "name": "Alten", "sector": "Ingeniería con proyectos de RF", "location": "Madrid", "size": "grande", "priority": "baja", "platform": "none", "notes": "Su web bloquea el acceso automático: por LinkedIn" },
-  { "name": "Keysight", "sector": "Equipos de medida de RF", "location": "Por confirmar", "size": "grande", "careers_url": "https://jobs.keysight.com/external/jobs", "platform": "none", "notes": "Portal iCIMS: conector pendiente" },
-  { "name": "Leonardo España", "sector": "Defensa y electrónica", "location": "Por confirmar", "size": "grande", "platform": "none", "notes": "Sin portal español claro: por LinkedIn" },
-  { "name": "CNI", "sector": "Inteligencia y ciberseguridad (incluye CCN)", "location": "Madrid", "size": "organismo", "careers_url": "https://www.cni.es/trabaja-con-nosotros/trabaja-en-el-cni", "platform": "page_watch", "platform_config": { "url": "https://www.cni.es/trabaja-con-nosotros/trabaja-en-el-cni" }, "backup_sources": ["BOE", "DAT ETSIT"] },
-  { "name": "QP Microwave", "sector": "Componentes de RF y microondas hasta 50 GHz", "location": "Alcorcón", "size": "pyme", "careers_url": "https://qpmw.com/careers/", "platform": "page_watch", "platform_config": { "url": "https://qpmw.com/careers/" }, "notes": "Sin vacantes publicadas: candidatura espontánea" },
-  { "name": "Radiación y Microondas (Sener TAFS)", "sector": "Antenas y componentes de telecomunicaciones", "location": "Arganda del Rey", "size": "mediana", "platform": "none", "notes": "Web no localizada" }
+  {
+    "name": "Airbus Defence and Space",
+    "sector": "Espacio y defensa",
+    "location": "Getafe, Barajas",
+    "size": "grande",
+    "careers_url": "https://ag.wd3.myworkdayjobs.com/Airbus",
+    "platform": "none",
+    "platform_config": {
+      "host": "ag.wd3.myworkdayjobs.com",
+      "tenant": "ag",
+      "site": "Airbus",
+      "searchText": "Spain"
+    },
+    "notes": "Su portal Workday bloquea las consultas desde GitHub (error 429): llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Airbus Crisa",
+    "sector": "Electrónica espacial",
+    "location": "Tres Cantos",
+    "size": "grande",
+    "careers_url": "https://ag.wd3.myworkdayjobs.com/Airbus",
+    "platform": "none",
+    "notes": "Publica en el portal de Airbus: lo cubre la entrada Airbus Defence and Space"
+  },
+  {
+    "name": "GMV",
+    "sector": "Espacio, defensa, navegación",
+    "location": "Tres Cantos",
+    "size": "grande",
+    "careers_url": "https://gmv.csod.com/ux/ats/careersite/4/home?c=gmv",
+    "platform": "none",
+    "notes": "Portal Cornerstone (gmv.csod.com): conector pendiente; mientras, llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Thales Alenia Space España",
+    "sector": "Cargas útiles y RF espacial",
+    "location": "Tres Cantos",
+    "size": "grande",
+    "careers_url": "https://careers.thalesgroup.com/global/en/search-results?keywords=Tres%20Cantos",
+    "platform": "phenom",
+    "platform_config": {
+      "host": "careers.thalesgroup.com",
+      "lang": "en_global",
+      "keywords": "Tres Cantos"
+    }
+  },
+  {
+    "name": "Sener Aeroespacial",
+    "sector": "Espacio y defensa",
+    "location": "Tres Cantos",
+    "size": "grande",
+    "careers_url": "https://www.engineering-jobs.sener/",
+    "platform": "teamtailor",
+    "platform_config": {
+      "url": "https://www.engineering-jobs.sener"
+    }
+  },
+  {
+    "name": "Elecnor Deimos",
+    "sector": "Espacio",
+    "location": "Tres Cantos",
+    "size": "grande",
+    "platform": "none",
+    "notes": "Deimos Space es ahora parte de Indra (space.indragroup.com): sus ofertas salen en el portal de Indra"
+  },
+  {
+    "name": "Hisdesat",
+    "sector": "Satélites gubernamentales",
+    "location": "Madrid",
+    "size": "mediana",
+    "platform": "none",
+    "notes": "Sin página de empleo propia encontrada: candidatura espontánea"
+  },
+  {
+    "name": "Hispasat",
+    "sector": "Operador de satélites",
+    "location": "Madrid",
+    "size": "grande",
+    "careers_url": "https://empleo.hispasat.es/",
+    "platform": "oracle",
+    "platform_config": {
+      "host": "iahtgs.fa.ocs.oraclecloud.com",
+      "site": "CX_1",
+      "keyword": ""
+    }
+  },
+  {
+    "name": "Integrasys",
+    "sector": "Monitorización de señales de satélite",
+    "location": "Madrid",
+    "size": "pyme",
+    "platform": "none",
+    "notes": "Web integrasys-space.com sin página de empleo: candidatura espontánea"
+  },
+  {
+    "name": "Iberespacio",
+    "sector": "Control térmico espacial",
+    "location": "Madrid",
+    "size": "pyme",
+    "platform": "none",
+    "notes": "Integrada en Arquimea: sus ofertas salen en careers.arquimea.com"
+  },
+  {
+    "name": "INTA",
+    "sector": "Organismo público aeroespacial",
+    "location": "Torrejón de Ardoz",
+    "size": "organismo",
+    "careers_url": "https://www.inta.es/INTA/es/bolsa-de-empleo/",
+    "platform": "page_watch",
+    "platform_config": {
+      "url": "https://www.inta.es/INTA/es/bolsa-de-empleo/"
+    },
+    "backup_sources": [
+      "BOE"
+    ]
+  },
+  {
+    "name": "ESA, centro ESAC",
+    "sector": "Agencia Espacial Europea",
+    "location": "Villanueva de la Cañada",
+    "size": "organismo",
+    "careers_url": "https://jobs.esa.int/",
+    "platform": "successfactors",
+    "platform_config": {
+      "rss": [
+        "https://jobs.esa.int/services/rss/job/?locale=en_GB&keywords=ESAC",
+        "https://jobs.esa.int/services/rss/job/?locale=en_GB&keywords=Spain",
+        "https://jobs.esa.int/services/rss/job/?locale=en_GB&keywords=trainee"
+      ]
+    }
+  },
+  {
+    "name": "Indra",
+    "sector": "Defensa, radar, espacio",
+    "location": "Alcobendas, Torrejón, San Fernando de Henares",
+    "size": "grande",
+    "careers_url": "https://careers.indragroup.com/search/",
+    "platform": "successfactors",
+    "platform_config": {
+      "rss": [
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=pr%C3%A1cticas",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=becario",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=radar",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=antenas",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=RF",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=sat%C3%A9lite",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=radiofrecuencia",
+        "https://careers.indragroup.com/services/rss/job/?locale=es_ES&keywords=microondas"
+      ]
+    }
+  },
+  {
+    "name": "Thales España",
+    "sector": "Defensa y comunicaciones",
+    "location": "Madrid",
+    "size": "grande",
+    "careers_url": "https://careers.thalesgroup.com/global/en/search-results?keywords=Madrid",
+    "platform": "phenom",
+    "platform_config": {
+      "host": "careers.thalesgroup.com",
+      "lang": "en_global",
+      "keywords": "Madrid"
+    }
+  },
+  {
+    "name": "MBDA España",
+    "sector": "Misiles y defensa",
+    "location": "Madrid",
+    "size": "grande",
+    "platform": "none",
+    "notes": "Su web bloquea el acceso automático: llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Escribano (EM&E)",
+    "sector": "Defensa y optrónica",
+    "location": "Alcalá de Henares",
+    "size": "grande",
+    "platform": "none",
+    "notes": "Su web no responde al acceso automático: llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Tecnobit (Grupo Oesía)",
+    "sector": "Defensa y electrónica",
+    "location": "Madrid",
+    "size": "grande",
+    "platform": "none",
+    "notes": "Su web bloquea el acceso automático: llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Arquimea",
+    "sector": "Tecnología para defensa y espacio",
+    "location": "Madrid",
+    "size": "mediana",
+    "careers_url": "https://careers.arquimea.com/",
+    "platform": "teamtailor",
+    "platform_config": {
+      "url": "https://careers.arquimea.com"
+    }
+  },
+  {
+    "name": "Isdefe",
+    "sector": "Ingeniería pública de defensa",
+    "location": "Madrid",
+    "size": "organismo",
+    "platform": "none",
+    "notes": "Su web bloquea el acceso automático: llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Satlink",
+    "sector": "Comunicaciones por satélite marítimas",
+    "location": "Alcobendas",
+    "size": "mediana",
+    "platform": "none",
+    "notes": "Sin página de empleo propia encontrada"
+  },
+  {
+    "name": "ENAIRE",
+    "sector": "Navegación aérea y radar",
+    "location": "Madrid",
+    "size": "organismo",
+    "careers_url": "https://empleo.enaire.es/empleo/",
+    "platform": "page_watch",
+    "platform_config": {
+      "url": "https://empleo.enaire.es/empleo/"
+    }
+  },
+  {
+    "name": "Ineco",
+    "sector": "Ingeniería de transporte, CNS y radar",
+    "location": "Madrid",
+    "size": "organismo",
+    "careers_url": "https://ineco.epreselec.com/Ofertas/Ofertas.aspx",
+    "platform": "page_watch",
+    "platform_config": {
+      "url": "https://ineco.epreselec.com/Ofertas/Ofertas.aspx"
+    }
+  },
+  {
+    "name": "Aertec Solutions",
+    "sector": "Aeronáutica y sistemas",
+    "location": "Madrid",
+    "size": "mediana",
+    "careers_url": "https://jobs.aertecsolutions.com/",
+    "platform": "successfactors",
+    "platform_config": {
+      "rss": [
+        "https://jobs.aertecsolutions.com/services/rss/job/?locale=es_ES&keywords="
+      ]
+    }
+  },
+  {
+    "name": "Ericsson",
+    "sector": "Telecomunicaciones y radio",
+    "location": "Madrid",
+    "size": "grande",
+    "careers_url": "https://jobs.ericsson.com/careers?location=Madrid",
+    "platform": "none",
+    "notes": "Su portal Eightfold bloquea las consultas automáticas (403): por LinkedIn"
+  },
+  {
+    "name": "Nokia",
+    "sector": "Telecomunicaciones y radio",
+    "location": "Madrid",
+    "size": "grande",
+    "careers_url": "https://jobs.nokia.com/en/sites/CX_1",
+    "platform": "none",
+    "notes": "Portal Oracle con dominio propio: conector pendiente; por LinkedIn"
+  },
+  {
+    "name": "Huawei",
+    "sector": "Telecomunicaciones",
+    "location": "Madrid",
+    "size": "grande",
+    "platform": "none",
+    "notes": "Portal hecho con JavaScript: llega por alertas de LinkedIn"
+  },
+  {
+    "name": "Telefónica",
+    "sector": "Operador",
+    "location": "Madrid",
+    "size": "grande",
+    "platform": "successfactors",
+    "careers_url": "https://jobs.telefonica.com/",
+    "platform_config": {
+      "rss": [
+        "https://jobs.telefonica.com/services/rss/job/?locale=es_ES&keywords=pr%C3%A1cticas",
+        "https://jobs.telefonica.com/services/rss/job/?locale=es_ES&keywords=becario",
+        "https://jobs.telefonica.com/services/rss/job/?locale=es_ES&keywords=Talentum",
+        "https://jobs.telefonica.com/services/rss/job/?locale=es_ES&keywords=radiofrecuencia",
+        "https://jobs.telefonica.com/services/rss/job/?locale=es_ES&keywords=telecomunicaci%C3%B3n"
+      ]
+    }
+  },
+  {
+    "name": "Cellnex",
+    "sector": "Infraestructura de telecomunicaciones",
+    "location": "Madrid",
+    "size": "grande",
+    "careers_url": "https://www.cellnex.com/es/talento/carreras/",
+    "platform": "none",
+    "notes": "Su página de carreras se carga con JavaScript: por LinkedIn"
+  },
+  {
+    "name": "Rohde & Schwarz España",
+    "sector": "Equipos de medida de RF",
+    "location": "Madrid",
+    "size": "grande",
+    "careers_url": "https://www.rohde-schwarz.com/es/carrera/empleos/portal-de-empleos_251573.html",
+    "platform": "none",
+    "notes": "Su portal mezcla ofertas de todo el mundo: por LinkedIn para evitar ruido"
+  },
+  {
+    "name": "Capgemini Engineering",
+    "sector": "Ingeniería con proyectos de RF",
+    "location": "Madrid",
+    "size": "grande",
+    "priority": "baja",
+    "platform": "none",
+    "notes": "Prioridad baja: por LinkedIn"
+  },
+  {
+    "name": "Alten",
+    "sector": "Ingeniería con proyectos de RF",
+    "location": "Madrid",
+    "size": "grande",
+    "priority": "baja",
+    "platform": "none",
+    "notes": "Su web bloquea el acceso automático: por LinkedIn"
+  },
+  {
+    "name": "Keysight",
+    "sector": "Equipos de medida de RF",
+    "location": "Por confirmar",
+    "size": "grande",
+    "careers_url": "https://jobs.keysight.com/external/jobs",
+    "platform": "none",
+    "notes": "Portal iCIMS: conector pendiente"
+  },
+  {
+    "name": "Leonardo España",
+    "sector": "Defensa y electrónica",
+    "location": "Por confirmar",
+    "size": "grande",
+    "platform": "none",
+    "notes": "Sin portal español claro: por LinkedIn"
+  },
+  {
+    "name": "CNI",
+    "sector": "Inteligencia y ciberseguridad (incluye CCN)",
+    "location": "Madrid",
+    "size": "organismo",
+    "careers_url": "https://www.cni.es/trabaja-con-nosotros/trabaja-en-el-cni",
+    "platform": "page_watch",
+    "platform_config": {
+      "url": "https://www.cni.es/trabaja-con-nosotros/trabaja-en-el-cni"
+    },
+    "backup_sources": [
+      "BOE",
+      "DAT ETSIT"
+    ]
+  },
+  {
+    "name": "QP Microwave",
+    "sector": "Componentes de RF y microondas hasta 50 GHz",
+    "location": "Alcorcón",
+    "size": "pyme",
+    "careers_url": "https://qpmw.com/careers/",
+    "platform": "page_watch",
+    "platform_config": {
+      "url": "https://qpmw.com/careers/"
+    },
+    "notes": "Sin vacantes publicadas: candidatura espontánea"
+  },
+  {
+    "name": "Radiación y Microondas (Sener TAFS)",
+    "sector": "Antenas y componentes de telecomunicaciones",
+    "location": "Arganda del Rey",
+    "size": "mediana",
+    "platform": "none",
+    "notes": "Web no localizada"
+  }
 ]
