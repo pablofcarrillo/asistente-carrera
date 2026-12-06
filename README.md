@@ -12,6 +12,7 @@ Asistente personal que busca prácticas de radiofrecuencia, antenas y comunicaci
 - **Avisa al momento** si una oferta pasa del umbral y manda un **resumen cada mañana** con el resto.
 - **Pregunta cuando duda** ("Este puesto es de pruebas, no de diseño: ¿te interesa?") y **reescribe el perfil** del candidato con lo aprendido, así cada semana filtra mejor.
 - **Prepara cartas y seguimientos** que el usuario aprueba, pide cambiar o edita. El sistema nunca envía nada por su cuenta.
+- **Lee las alertas de empleo de LinkedIn** que llegan a Gmail, mediante un Apps Script que corre en la cuenta del usuario (`integrations/gmail-linkedin.gs`) y las envía a `api/ingest`. El bot nunca tiene acceso al correo.
 - **Conversación libre** en Telegram con herramientas sobre la base de datos: "¿qué tengo pendiente?", "añade esta empresa", pegar el enlace de una oferta para que la analice…
 
 ## Arquitectura
