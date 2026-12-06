@@ -161,12 +161,12 @@ async function onlyNew(c: Company, listed: RawOffer[]): Promise<RawOffer[]> {
   if (listed.length === 0) return [];
   const ids = listed.map((o) => o.external_id);
   const known = new Set<string>();
-  for (let i = 0; i < ids.length; i += 200) {
+  for (let i = 0; i < ids.length; i += 25) {
     const { data, error } = await db()
       .from('offers')
       .select('external_id')
       .eq('company_id', c.id)
-      .in('external_id', ids.slice(i, i + 200));
+      .in('external_id', ids.slice(i, i + 25));
     if (error) throw error;
     data?.forEach((r) => known.add(r.external_id));
   }
