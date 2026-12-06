@@ -15,7 +15,8 @@ create table if not exists companies (
   careers_url      text,                       -- su propia página de empleo (fuente principal)
   platform         text not null default 'por_verificar'
                    check (platform in ('workday','successfactors','teamtailor','personio',
-                                       'greenhouse','lever','html','page_watch','none','por_verificar')),
+                                       'greenhouse','lever','html','page_watch','none','por_verificar',
+                                       'phenom','oracle','eightfold')),
   platform_config  jsonb not null default '{}'::jsonb,  -- tenant, site, selectores, etc.
   backup_sources   text[] not null default '{}',        -- BOE, DAT ETSIT, portales... (refuerzo)
   priority         text not null default 'normal' check (priority in ('alta','normal','baja')),

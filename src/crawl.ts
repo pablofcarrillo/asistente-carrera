@@ -36,7 +36,7 @@ async function main() {
         await watchPage(c, paused);
         continue;
       }
-      const scraper = SCRAPERS[c.platform];
+      const scraper = SCRAPERS[c.platform_config?.connector ?? c.platform];
       if (!scraper) continue; // por_verificar, none...
 
       const listed = await scraper.list(c);

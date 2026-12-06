@@ -6,6 +6,10 @@
 import { readFile } from 'node:fs/promises';
 import { db } from '../lib/db.js';
 
+// Plataformas que admite la restricción original de la tabla. Las nuevas se guardan como
+// 'html' con el conector real en platform_config.connector (el rastreador lo entiende igual).
+const DB_PLATFORMS = ['workday', 'successfactors', 'teamtailor', 'personio', 'greenhouse', 'lever', 'html', 'page_watch', 'none', 'por_verificar'];
+
 const list: any[] = JSON.parse(await readFile(new URL('../../config/companies.json', import.meta.url), 'utf8'));
 const { data: existing, error } = await db().from('companies').select('id, name, careers_url, platform_config');
 if (error) throw error;
@@ -18,8 +22,10 @@ for (const c of list) {
     location: c.location ?? null,
     size: c.size ?? 'grande',
     careers_url: c.careers_url ?? null,
-    platform: c.platform ?? 'por_verificar',
-    platform_config: c.platform_config ?? {},
+    platform: DB_PLATFORMS.includes(c.platform ?? 'por_verificar') ? (c.platform ?? 'por_verificar') : 'html',
+    platform_config: DB_PLATFORMS.includes(c.platform ?? 'por_verificar')
+      ? (c.platform_config ?? {})
+      : { ...(c.platform_config ?? {}), connector: c.platform },
     backup_sources: c.backup_sources ?? [],
     priority: c.priority ?? 'normal',
     notes: c.notes ?? null,
