@@ -65,6 +65,7 @@ export async function sendDigest(): Promise<string> {
     const item: any = q[0];
     await send(`Una duda para afinar tu perfil (${esc(item.offers?.companies?.name)} — ${esc(item.offers?.title)}):\n${esc(item.question)}\nContéstame escribiendo aquí.`);
     await db().from('settings').upsert({ key: 'esperando', value: { tipo: 'respuesta', question_id: item.id } });
+    await db().from('questions').update({ asked_at: new Date().toISOString() }).eq('id', item.id);
   }
 
   // Seguimientos que tocan hoy

@@ -56,7 +56,11 @@ export async function getSetting<T = any>(key: string, fallback: T): Promise<T> 
 }
 
 export async function setSetting(key: string, value: unknown): Promise<void> {
-  const { error } = await db().from('settings').upsert({ key, value });
+  // La columna no admite NULL: "sin valor" se guarda borrando la fila
+  // (getSetting devuelve entonces el valor por defecto).
+  const { error } = value === null || value === undefined
+    ? await db().from('settings').delete().eq('key', key)
+    : await db().from('settings').upsert({ key, value });
   if (error) throw error;
 }
 

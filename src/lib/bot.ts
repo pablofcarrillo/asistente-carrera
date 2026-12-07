@@ -156,6 +156,12 @@ export async function handleMessage(msg: any) {
       await saveOwnVersion(waiting.draft_id, text);
       return;
     }
+    if (waiting.tipo === 'respuesta' && /\?\s*$/.test(text)) {
+      // Es una pregunta tuya, no la respuesta a la del bot: la pregunta pendiente sigue ahí
+      await setSetting('esperando', waiting);
+      await chat(text);
+      return;
+    }
     if (waiting.tipo === 'respuesta') {
       const { data: q } = await db()
         .from('questions')
